@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hand Gestures</title>
+  <meta name="description" content="Reads seven hand signs from your camera, and learns the ones you teach it. Everything runs in your browser." />
+  <meta property="og:title" content="Hand Gestures" />
+  <meta property="og:description" content="Reads hand signs from your camera, and learns your own." />
+  <meta property="og:image" content="https://hand-gestures-usman.vercel.app/share.jpg" />
+  <meta name="theme-color" content="#f57f47" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to the camera</a>
+  <main>
+    <section class="top">
+      <div class="wrap">
+        <div class="hero">
+          <header>
+            <p class="name">Hand Gestures</p>
+            <h1>Reads your hand signs</h1>
+            <p class="lead">It knows seven signs, and you can teach it your own.</p>
+            <div class="tabs" role="tablist" aria-label="What to do">
+              <button role="tab" id="t-read" aria-controls="read" aria-selected="true">Read</button>
+              <button role="tab" id="t-teach" aria-controls="teach" aria-selected="false" tabindex="-1">Teach</button>
+              <button role="tab" id="t-play" aria-controls="play" aria-selected="false" tabindex="-1">Play</button>
+            </div>
+
+            <div class="panel" id="read" role="tabpanel" aria-labelledby="t-read">
+              <p>Turn on your camera, or try a photo:</p>
+              <div class="thumbs"></div>
+            </div>
+            <div class="panel" id="teach" role="tabpanel" aria-labelledby="t-teach" hidden>
+              <form>
+                <label for="sign-name">Name of your sign</label>
+                <div class="row"><input id="sign-name" maxlength="20" autocomplete="off" required /><button class="btn solid" disabled>Record</button></div>
+              </form>
+              <p id="teach-note" aria-live="polite">Hold the sign for three seconds and move your hand a little.</p>
+              <ul id="taught"></ul>
+            </div>
+            <div class="panel" id="play" role="tabpanel" aria-labelledby="t-play" hidden>
+              <p id="play-note" aria-live="polite">Make the sign you see. How many can you do in 30 seconds?</p>
+              <button class="btn solid" id="go" disabled>Start</button>
+              <p class="score" hidden><b>0</b> signs, <span>30</span> seconds left</p>
+            </div>
+          </header>
+
+          <div id="stage">
+            <div class="view">
+              <img alt="" /><video playsinline muted hidden></video><canvas></canvas>
+              <p class="wanted" hidden></p>
+            </div>
+            <div class="said"><div><p class="word" aria-live="polite">Loading</p><p class="hint" id="hint">About 12 MB, only the first time.</p></div><button class="btn cam" id="cam">Turn on camera</button></div>
+          </div>
+        </div>
+        <ul class="signs" aria-label="Signs it knows"></ul>
+      </div>
+    </section>
+
+    <section class="wrap how">
+      <h2>How it reads a hand</h2>
+      <div class="how-grid">
+        <canvas id="bones" width="720" height="720" role="img" aria-label="The 21 points of the hand being read"></canvas>
+        <ol>
+          <li><h3>Find 21 points</h3><p>A neural network marks the wrist and every joint. This is the hand from the picture above, live.</p></li>
+          <li><h3>Forget where the hand is</h3><p>The points are measured from the wrist and scaled by the palm. A near hand and a far hand look the same.</p></li>
+          <li><h3>Name the sign</h3><p>Google’s MediaPipe model knows the seven signs. For your own signs, the app finds the closest of the examples you recorded.</p></li>
+          <li><h3>Wait for agreement</h3><p>With the camera, four of the last six frames must agree, so the name does not jump around.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap facts">
+      <div><h2>Your camera stays private</h2><p>The video is read inside your browser and never sent or saved. Your own signs are kept in this browser as numbers.</p></div>
+      <div><h2>When it gets it wrong</h2><p>Dark rooms, fast movement and fingers hidden behind the hand are hard for it. It reads one hand at a time.</p></div>
+      <div><h2>About</h2><p>By <a href="https://github.com/MuhammadUsmanJutt1">Muhammad Usman</a>.</p></div>
+    </section>
+  </main>
+  <footer class="wrap">Model and sample photos: <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer">Google MediaPipe</a>. Photos shown cropped, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
